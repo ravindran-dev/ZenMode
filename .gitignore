@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+*.binlog
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Publish output
+publish/
+*.msix
+*.msixbundle
+
+# Local settings
+*.local.json
