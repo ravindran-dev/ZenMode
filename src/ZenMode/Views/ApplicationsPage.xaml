@@ -26,7 +26,7 @@
 
             <AutoSuggestBox PlaceholderText="Filter processes…" MinWidth="240"
                             Text="{x:Bind ViewModel.FilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                            QueryIcon="Find" />
+                            QueryIcon="Find" AutomationProperties.Name="Filter processes" />
             <ToggleSwitch Grid.Column="1" OnContent="Windowed apps" OffContent="All processes"
                           IsOn="{x:Bind ViewModel.ShowOnlyWindowed, Mode=TwoWay}" Margin="8,0,0,0" />
             <Button Grid.Column="3" Command="{x:Bind ViewModel.RefreshCommand}">
@@ -75,16 +75,19 @@
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" Width="200">
                                 <Button IsEnabled="{x:Bind IsSafeToModify}" ToolTipService.ToolTip="Close"
+                                        AutomationProperties.Name="{x:Bind CloseLabel}"
                                         Command="{Binding ElementName=Root, Path=ViewModel.CloseProcessCommand}"
                                         CommandParameter="{x:Bind}">
                                     <FontIcon Glyph="&#xE711;" FontSize="12" />
                                 </Button>
                                 <Button IsEnabled="{x:Bind IsSafeToModify}" ToolTipService.ToolTip="Suspend"
+                                        AutomationProperties.Name="{x:Bind SuspendLabel}"
                                         Command="{Binding ElementName=Root, Path=ViewModel.SuspendProcessCommand}"
                                         CommandParameter="{x:Bind}">
                                     <FontIcon Glyph="&#xE769;" FontSize="12" />
                                 </Button>
                                 <Button ToolTipService.ToolTip="Resume"
+                                        AutomationProperties.Name="{x:Bind ResumeLabel}"
                                         Command="{Binding ElementName=Root, Path=ViewModel.ResumeProcessCommand}"
                                         CommandParameter="{x:Bind}">
                                     <FontIcon Glyph="&#xE768;" FontSize="12" />

@@ -35,6 +35,11 @@ public class ProcessInfo
 
     public string MemoryText =>
         MemoryMb >= 1024 ? $"{MemoryMb / 1024:0.00} GB" : $"{MemoryMb:0} MB";
+
+    // Accessible names for the icon-only action buttons on the Applications page.
+    public string CloseLabel => $"Close {Name}";
+    public string SuspendLabel => $"Suspend {Name}";
+    public string ResumeLabel => $"Resume {Name}";
 }
 
 public enum AppCategory

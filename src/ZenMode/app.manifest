@@ -3,14 +3,15 @@
   <assemblyIdentity version="1.0.0.0" name="ZenMode.app"/>
 
   <!--
-    ZenMode runs as invoker by default. Hosts-file website blocking and power-plan
-    switching require elevation; the app detects this at runtime and offers to
-    relaunch elevated instead of demanding admin for every launch.
+    ZenMode always runs elevated: website blocking (hosts file) and power-plan
+    switching both need administrator rights, so Windows prompts for consent
+    once at launch rather than the app asking mid-session. Scheduled-task
+    autostart (see StartupService) already runs elevated without a prompt.
   -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
       </requestedPrivileges>
     </security>
   </trustInfo>

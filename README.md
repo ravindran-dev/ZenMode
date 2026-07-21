@@ -49,17 +49,40 @@ Press **End Focus** and everything is restored: hosts file, notification setting
 
 ## Getting started
 
-See **[docs/INSTALLATION.md](docs/INSTALLATION.md)** for prerequisites, build and run instructions, and **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the technical design.
+ZenMode is open source on GitHub: **<https://github.com/ravindran-dev/ZenMode>**. Anyone can clone this
+repository and install or build it themselves from the sources here — no separate installer download
+is needed.
+
+See **[docs/INSTALLATION.md](docs/INSTALLATION.md)** for prerequisites and full details, and
+**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the technical design.
+
+### Install as a Windows app (recommended)
 
 ```powershell
-# Quick start (requires .NET 8 SDK + Windows App SDK workload)
-git clone <this repo>
+git clone https://github.com/ravindran-dev/ZenMode.git
+cd ZenMode
+powershell -ExecutionPolicy Bypass -File scripts\Install-ZenMode.ps1 -Launch
+```
+
+`scripts/Install-ZenMode.ps1` publishes a self-contained Release build (the target machine doesn't
+need the .NET runtime installed), copies it to `%LOCALAPPDATA%\Programs\ZenMode`, and creates Start
+Menu and Desktop shortcuts plus a proper entry under **Settings > Apps > Installed apps** — the same
+mechanism used to install it on the original build machine. Run
+`scripts\Uninstall-ZenMode.ps1` (or use Settings > Apps) to remove it again.
+
+### Build and run from source
+
+```powershell
+# Requires .NET 8 SDK + Windows App SDK workload
+git clone https://github.com/ravindran-dev/ZenMode.git
 cd ZenMode
 dotnet build src/ZenMode/ZenMode.csproj -p:Platform=x64
 dotnet run --project src/ZenMode/ZenMode.csproj -p:Platform=x64
 ```
 
-> **Administrator mode:** ZenMode runs fine unelevated; website blocking and Ultimate Performance need elevation. The app detects this and offers **Restart as administrator** in-app rather than demanding admin at every launch.
+> **Administrator mode:** ZenMode always runs elevated (`app.manifest` requests `requireAdministrator`)
+> since website blocking and power-plan switching both need it — Windows prompts for consent once at
+> launch rather than the app asking mid-session.
 
 ## Project layout
 

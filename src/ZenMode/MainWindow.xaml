@@ -17,7 +17,7 @@
                 <TextBlock Text="ZenMode" Style="{StaticResource CaptionTextBlockStyle}"
                            VerticalAlignment="Center" />
                 <Border x:Name="SessionBadge" Visibility="Collapsed"
-                        Background="{ThemeResource AccentFillColorDefaultBrush}"
+                        Background="{StaticResource BrandGradientBrush}"
                         CornerRadius="10" Padding="10,2">
                     <TextBlock x:Name="SessionBadgeText" Text="Focus Mode active"
                                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"

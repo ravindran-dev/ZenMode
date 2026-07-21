@@ -41,13 +41,16 @@
             </ListView>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="8">
-                <Button Command="{x:Bind ViewModel.NewProfileCommand}" ToolTipService.ToolTip="New profile">
+                <Button Command="{x:Bind ViewModel.NewProfileCommand}" ToolTipService.ToolTip="New profile"
+                        AutomationProperties.Name="New profile">
                     <FontIcon Glyph="&#xE710;" FontSize="14" />
                 </Button>
-                <Button Command="{x:Bind ViewModel.DuplicateProfileCommand}" ToolTipService.ToolTip="Duplicate">
+                <Button Command="{x:Bind ViewModel.DuplicateProfileCommand}" ToolTipService.ToolTip="Duplicate"
+                        AutomationProperties.Name="Duplicate selected profile">
                     <FontIcon Glyph="&#xE8C8;" FontSize="14" />
                 </Button>
-                <Button Command="{x:Bind ViewModel.DeleteCommand}" ToolTipService.ToolTip="Delete">
+                <Button Command="{x:Bind ViewModel.DeleteCommand}" ToolTipService.ToolTip="Delete"
+                        AutomationProperties.Name="Delete selected profile">
                     <FontIcon Glyph="&#xE74D;" FontSize="14" />
                 </Button>
             </StackPanel>
@@ -80,15 +83,19 @@
                                             <ColumnDefinition Width="170" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBox Text="{x:Bind Name, Mode=TwoWay}" PlaceholderText="Name" />
+                                        <TextBox Text="{x:Bind Name, Mode=TwoWay}" PlaceholderText="Name"
+                                                 AutomationProperties.Name="App name" />
                                         <TextBox Grid.Column="1" Text="{x:Bind ExecutablePath, Mode=TwoWay}"
-                                                 PlaceholderText="Executable or command (e.g. code, wt.exe)" />
+                                                 PlaceholderText="Executable or command (e.g. code, wt.exe)"
+                                                 AutomationProperties.Name="Executable or command" />
                                         <TextBox Grid.Column="2" Text="{x:Bind WorkingDirectory, Mode=TwoWay}"
-                                                 PlaceholderText="Project folder (optional)" />
+                                                 PlaceholderText="Project folder (optional)"
+                                                 AutomationProperties.Name="Project folder" />
                                         <Button Grid.Column="3"
                                                 Command="{Binding ElementName=Root, Path=ViewModel.RemoveLaunchAppCommand}"
                                                 CommandParameter="{x:Bind}"
-                                                ToolTipService.ToolTip="Remove">
+                                                ToolTipService.ToolTip="Remove"
+                                                AutomationProperties.Name="Remove this app">
                                             <FontIcon Glyph="&#xE711;" FontSize="12" />
                                         </Button>
                                     </Grid>
@@ -117,16 +124,19 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBox Text="{x:Bind Name, Mode=TwoWay}" PlaceholderText="Name" />
+                                        <TextBox Text="{x:Bind Name, Mode=TwoWay}" PlaceholderText="Name"
+                                                 AutomationProperties.Name="App name" />
                                         <TextBox Grid.Column="1" Text="{x:Bind ProcessName, Mode=TwoWay}"
-                                                 PlaceholderText="Process name, e.g. Discord" />
+                                                 PlaceholderText="Process name, e.g. Discord"
+                                                 AutomationProperties.Name="Process name" />
                                         <ToggleSwitch Grid.Column="2" IsOn="{x:Bind ProtectUnsavedWork, Mode=TwoWay}"
                                                       OnContent="Protect unsaved" OffContent="Force close"
                                                       MinWidth="0" Margin="8,0" />
                                         <Button Grid.Column="3"
                                                 Command="{Binding ElementName=Root, Path=ViewModel.RemoveCloseAppCommand}"
                                                 CommandParameter="{x:Bind}"
-                                                ToolTipService.ToolTip="Remove">
+                                                ToolTipService.ToolTip="Remove"
+                                                AutomationProperties.Name="Remove this app">
                                             <FontIcon Glyph="&#xE711;" FontSize="12" />
                                         </Button>
                                     </Grid>
@@ -147,8 +157,10 @@
                     <StackPanel Spacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <TextBox x:Name="NewWebsiteBox" PlaceholderText="domain, e.g. youtube.com"
-                                     MinWidth="260" KeyDown="NewWebsiteBox_KeyDown" />
-                            <Button Click="AddWebsite_Click">
+                                     MinWidth="260" KeyDown="NewWebsiteBox_KeyDown"
+                                     AutomationProperties.Name="New domain to block" />
+                            <Button Click="AddWebsite_Click" ToolTipService.ToolTip="Add website"
+                                    AutomationProperties.Name="Add website to block list">
                                 <FontIcon Glyph="&#xE710;" FontSize="12" />
                             </Button>
                         </StackPanel>
@@ -167,7 +179,9 @@
                                         <TextBlock Text="{x:Bind}" VerticalAlignment="Center" />
                                         <Button Grid.Column="1" Padding="4" Background="Transparent" BorderThickness="0"
                                                 Command="{Binding ElementName=Root, Path=ViewModel.RemoveWebsiteCommand}"
-                                                CommandParameter="{x:Bind}">
+                                                CommandParameter="{x:Bind}"
+                                                ToolTipService.ToolTip="Remove"
+                                                AutomationProperties.Name="Remove website from block list">
                                             <FontIcon Glyph="&#xE711;" FontSize="10" />
                                         </Button>
                                     </Grid>

@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 
 namespace ZenMode.Controls;
 
@@ -49,11 +50,25 @@ public sealed partial class MetricCard : UserControl
         set => SetValue(ProgressProperty, value);
     }
 
+    private static readonly SolidColorBrush NormalBrush = new(Windows.UI.Color.FromArgb(255, 96, 205, 255));
+    private static readonly SolidColorBrush CautionBrush = new(Windows.UI.Color.FromArgb(255, 255, 185, 70));
+    private static readonly SolidColorBrush CriticalBrush = new(Windows.UI.Color.FromArgb(255, 255, 99, 99));
+
     private static void OnProgressChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var card = (MetricCard)d;
         double value = (double)e.NewValue;
         card.BarElement.Visibility = value < 0 ? Visibility.Collapsed : Visibility.Visible;
-        if (value >= 0) card.BarElement.Value = value;
+        if (value < 0) return;
+
+        card.BarElement.Value = value;
+        // Colour the bar by load level so a glance at the dashboard tells you
+        // what needs attention, instead of every metric looking identical.
+        card.BarElement.Foreground = value switch
+        {
+            >= 85 => CriticalBrush,
+            >= 60 => CautionBrush,
+            _ => NormalBrush
+        };
     }
 }

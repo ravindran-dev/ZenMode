@@ -23,6 +23,10 @@
                     <ComboBox Header="Theme" MinWidth="200"
                               ItemsSource="{x:Bind ViewModel.ThemeOptions}"
                               SelectedItem="{x:Bind ViewModel.Theme, Mode=TwoWay}" />
+                    <TextBox Header="Global focus hotkey (works anywhere in Windows)"
+                             Text="{x:Bind ViewModel.StartFocusHotkey, Mode=TwoWay}"
+                             PlaceholderText="e.g. Ctrl+Alt+F" MinWidth="200"
+                             AutomationProperties.HelpText="Press this key combination anywhere to start or end your default focus profile" />
                 </StackPanel>
             </Grid>
 

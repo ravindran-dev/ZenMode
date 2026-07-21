@@ -13,6 +13,37 @@
             <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
             <converters:InverseBoolConverter x:Key="InverseBool" />
 
+            <!--
+                Brand gradient sampled directly from the ZenMode logo (cyan -> blue -> purple).
+                This is ZenMode's visual signature — used for the primary action, the active
+                session badge, and the live session clock, so the app reads as itself rather
+                than a generic Fluent template with the system's default accent color.
+            -->
+            <LinearGradientBrush x:Key="BrandGradientBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#23E3FF" Offset="0.0" />
+                <GradientStop Color="#1988FF" Offset="0.5" />
+                <GradientStop Color="#9022FD" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrandGradientBrushHover" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#44E7FF" Offset="0.0" />
+                <GradientStop Color="#3C9AFF" Offset="0.5" />
+                <GradientStop Color="#A143FD" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrandGradientBrushPressed" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1EC1D9" Offset="0.0" />
+                <GradientStop Color="#1574D9" Offset="0.5" />
+                <GradientStop Color="#7A1DD7" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Primary action button styled with the brand gradient instead of the system accent color. -->
+            <Style x:Key="BrandButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Background" Value="{StaticResource BrandGradientBrush}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="20,10" />
+                <Setter Property="CornerRadius" Value="20" />
+            </Style>
+
             <!-- Shared card style used across pages -->
             <Style x:Key="FocusCardStyle" TargetType="Grid">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />

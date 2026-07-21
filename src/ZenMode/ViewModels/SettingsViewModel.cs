@@ -25,6 +25,7 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool _smartAppDetection;
     [ObservableProperty] private bool _breakRemindersEnabled;
     [ObservableProperty] private string _theme = "System";
+    [ObservableProperty] private string _startFocusHotkey = "Ctrl+Alt+F";
     [ObservableProperty] private string _statusMessage = string.Empty;
 
     public bool IsElevated => AdminHelper.IsElevated;
@@ -66,6 +67,7 @@ public partial class SettingsViewModel : ObservableObject
             SmartAppDetection = _model.SmartAppDetection;
             BreakRemindersEnabled = _model.BreakRemindersEnabled;
             Theme = _model.Theme;
+            StartFocusHotkey = _model.StartFocusHotkey;
         }
         finally
         {
@@ -88,6 +90,7 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnSmartAppDetectionChanged(bool value) { if (!_loading) { _model.SmartAppDetection = value; _ = PersistAsync(); } }
     partial void OnBreakRemindersEnabledChanged(bool value) { if (!_loading) { _model.BreakRemindersEnabled = value; _ = PersistAsync(); } }
     partial void OnThemeChanged(string value) { if (!_loading) { _model.Theme = value; _ = PersistAsync(); } }
+    partial void OnStartFocusHotkeyChanged(string value) { if (!_loading) { _model.StartFocusHotkey = value; _ = PersistAsync(); } }
 
     private async Task PersistAsync() => await _settings.SaveAsync(_model);
 

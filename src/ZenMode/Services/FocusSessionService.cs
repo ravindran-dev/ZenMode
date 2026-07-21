@@ -189,8 +189,21 @@ public sealed class FocusSessionService : IFocusSessionService
             // leaves the machine half-modified.
             _log.Error("Focus session start failed — rolling back.", ex);
             await RestoreSystemAsync();
+
+            // Close out the analytics row so it doesn't sit as a permanently
+            // "active" session, and drop the crash-recovery snapshot now that
+            // its changes have already been undone above.
+            if (CurrentSession is not null)
+            {
+                CurrentSession.EndTimeUtc = DateTime.UtcNow;
+                await _analytics.CompleteSessionAsync(CurrentSession);
+            }
+            DeleteSnapshotFile();
+
+            _snapshot = null;
             CurrentSession = null;
             ActiveProfile = null;
+            SessionStartedLocal = null;
             SetState(FocusSessionState.Idle);
             throw;
         }

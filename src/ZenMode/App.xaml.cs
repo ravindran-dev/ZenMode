@@ -168,6 +168,7 @@ public partial class App : Application
         services.AddSingleton<BreakReminderService>();
         services.AddSingleton<InterruptionTrackerService>();
         services.AddSingleton<TrayIconService>();
+        services.AddSingleton<IGlobalHotkeyService, GlobalHotkeyService>();
 
         // ViewModels — dashboard is singleton so session state survives navigation.
         services.AddSingleton(_ => DispatcherQueue.GetForCurrentThread());

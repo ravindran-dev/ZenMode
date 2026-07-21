@@ -18,6 +18,12 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
+                <!-- Faint brand watermark — ZenMode's identity, not a sticker: barely-there, never competes with the content. -->
+                <Image Grid.ColumnSpan="2" Source="ms-appx:///Assets/Logo.png"
+                       Width="260" Opacity="0.05" Stretch="Uniform"
+                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Margin="0,0,-40,-40" IsHitTestVisible="False" />
+
                 <StackPanel Spacing="8">
                     <!-- Idle state -->
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsSessionActive, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
@@ -47,7 +53,7 @@
                         </TextBlock>
                         <TextBlock Text="{x:Bind ViewModel.ElapsedText, Mode=OneWay}"
                                    FontSize="40" FontWeight="SemiBold"
-                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                   Foreground="{StaticResource BrandGradientBrush}" />
                     </StackPanel>
 
                     <!-- Progress while starting/ending -->
@@ -66,7 +72,7 @@
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
                     <Button
-                        Style="{StaticResource AccentButtonStyle}"
+                        Style="{StaticResource BrandButtonStyle}"
                         Command="{x:Bind ViewModel.StartFocusCommand}"
                         Visibility="{x:Bind ViewModel.IsSessionActive, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
                         Padding="28,12">
@@ -78,10 +84,14 @@
                     <Button
                         Command="{x:Bind ViewModel.EndFocusCommand}"
                         Visibility="{x:Bind ViewModel.IsSessionActive, Mode=OneWay}"
-                        Padding="28,12">
+                        Padding="28,12" CornerRadius="20"
+                        Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
+                        BorderBrush="{ThemeResource SystemFillColorCriticalBrush}">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <FontIcon Glyph="&#xE71A;" FontSize="16" />
-                            <TextBlock Text="End Focus" FontSize="16" />
+                            <FontIcon Glyph="&#xE71A;" FontSize="16"
+                                      Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                            <TextBlock Text="End Focus" FontSize="16"
+                                       Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -150,15 +160,17 @@
             <ItemsControl ItemsSource="{x:Bind ViewModel.Suggestions}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="models:Suggestion">
-                        <Grid Style="{StaticResource FocusCardStyle}" Margin="0,0,0,8">
+                        <Grid Style="{StaticResource FocusCardStyle}" Margin="0,0,0,8" Padding="0">
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="4" />
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <FontIcon Glyph="{x:Bind Glyph}" FontSize="20" Margin="0,0,16,0"
-                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            <Rectangle Fill="{x:Bind AccentBrush}" RadiusX="2" RadiusY="2" Margin="0,3" />
+                            <FontIcon Grid.Column="1" Glyph="{x:Bind Glyph}" FontSize="20" Margin="16,16,16,16"
+                                      Foreground="{x:Bind AccentBrush}"
                                       VerticalAlignment="Top" />
-                            <StackPanel Grid.Column="1" Spacing="2">
+                            <StackPanel Grid.Column="2" Spacing="2" Margin="0,16,16,16">
                                 <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind Body}" TextWrapping="Wrap"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

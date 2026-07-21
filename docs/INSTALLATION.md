@@ -63,12 +63,20 @@ The output under `bin\Release\net8.0-windows10.0.19041.0\win-x64\publish\` is fu
 
 ## Administrator mode
 
-ZenMode runs unelevated by default (`asInvoker` manifest). Two features need elevation:
+ZenMode always runs elevated (`app.manifest` requests `requireAdministrator`), because two core
+features need it:
 
 - **Website blocking** — writes `C:\Windows\System32\drivers\etc\hosts`
 - **Ultimate Performance duplication** — `PowerDuplicateScheme` needs admin on most systems
 
-When either is unavailable, the UI shows a warning with a **Restart as administrator** button. Enabling *Run at startup* while elevated registers a Task Scheduler logon task (`ZenMode Startup`, highest run level) instead of the HKCU Run key, so elevated startup does not re-prompt UAC.
+Windows shows a UAC consent prompt once at launch rather than the app asking mid-session. Enabling
+*Run at startup* registers a Task Scheduler logon task (`ZenMode Startup`, highest run level) instead
+of the HKCU Run key, so autostart launches elevated **without** re-prompting UAC at every logon.
+
+If you'd rather not see a UAC prompt on every manual launch, change
+`<requestedExecutionLevel level="requireAdministrator" .../>` back to `level="asInvoker"` in
+`src/ZenMode/app.manifest` and rebuild — the in-app **Restart as administrator** button (Settings,
+Website Blocking) still works as a fallback for when elevation is needed.
 
 ## Where ZenMode keeps its data
 
@@ -90,7 +98,7 @@ ZenMode restores everything automatically, but if you ever need to undo by hand:
 
 ## Troubleshooting
 
-- **"Website blocking requires administrator mode"** — restart elevated from Settings or the Website Blocking page.
+- **UAC prompt on every launch** — expected: the app manifest requests `requireAdministrator` (see *Administrator mode* above) because website blocking and power-plan switching need it.
 - **No GPU/temperature readings** — GPU needs WDDM 2.x performance counters; temperature needs an ACPI thermal zone exposed via WMI. Both degrade gracefully to "N/A".
 - **Toasts don't appear** — check Windows Focus Assist isn't blocking ZenMode itself, and that notifications are enabled for ZenMode in Settings.
 - **Build error `WindowsAppSDK ... requires a RuntimeIdentifier`** — pass `-p:Platform=x64` (the solution configurations already do this in VS).
